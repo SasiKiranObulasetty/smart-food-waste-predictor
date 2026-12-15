@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: smart-food-waste-predictor
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env.example
+    volumes:
+      - ../data:/app/data
+      - ../artifacts:/app/artifacts
+    restart: unless-stopped

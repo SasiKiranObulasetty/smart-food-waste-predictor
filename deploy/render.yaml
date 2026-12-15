@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smart-food-waste-predictor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./data/food_waste.db
+      - key: MODEL_DIR
+        value: ./artifacts
+      - key: DATA_PATH
+        value: ./data/canteen_meals.csv
+      - key: DEFAULT_SAFETY_BUFFER_PCT
+        value: "5.0"
+      - key: KG_PER_MEAL
+        value: "0.35"
+      - key: COST_PER_MEAL_USD
+        value: "2.40"
